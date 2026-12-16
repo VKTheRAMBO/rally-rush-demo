@@ -44,6 +44,7 @@ Then open:
 URL options for testing:
 
 - `?autoplay=1`: the game swings perfectly by itself (useful for recording promo videos).
+- `?autostart=1`: skips the start screen (combine with `autoplay=1` for screenshots).
 - `?debug=1`: exposes `window.__rr` in the browser console.
 
 ## Re-brand for a client (about 15 minutes)

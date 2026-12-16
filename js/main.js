@@ -203,4 +203,6 @@
   track('view');
 
   if (params.get('debug') === '1') window.__rr = { game: game, store: store, brand: brand };
+  // ?autostart=1 skips the start screen (for screenshots and promo recordings)
+  if (params.get('autostart') === '1') startGame();
 })();
