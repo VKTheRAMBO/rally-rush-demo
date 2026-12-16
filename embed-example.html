@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Embed example · Rally Rush</title>
+  <style>
+    body { margin:0; font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:#f4f1ea; color:#1d2a31; }
+    .wrap { max-width:980px; margin:0 auto; padding:32px 20px 60px; }
+    .hero { display:grid; grid-template-columns:1fr 380px; gap:36px; align-items:start; }
+    @media (max-width:820px) { .hero { grid-template-columns:1fr; } }
+    h1 { font-size:38px; line-height:1.1; margin:6px 0 12px; }
+    .eyebrow { font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:#1d6f8c; font-weight:700; }
+    .demo { display:inline-block; font-size:12px; padding:3px 9px; border:1px dashed #9aa; border-radius:99px; color:#577; }
+    /* The only part a client needs: a responsive box for the iframe */
+    .game-embed { width:100%; max-width:380px; aspect-ratio:420 / 740; border-radius:18px; overflow:hidden; box-shadow:0 20px 50px rgba(0,0,0,.25); background:#071923; }
+    .game-embed iframe { width:100%; height:100%; border:0; display:block; }
+    pre { background:#1d2a31; color:#e6f1f5; padding:14px; border-radius:10px; overflow:auto; font-size:13px; }
+    #log { font:13px ui-monospace,Menlo,monospace; background:#fff; border:1px solid #ddd; border-radius:10px; padding:10px; min-height:60px; max-height:180px; overflow:auto; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <span class="demo">Demo page · fictional club</span>
+        <p class="eyebrow">Northpoint Padel Club</p>
+        <h1>Play Rally Rush. Win a free court.</h1>
+        <p>This is how the game looks inside a normal website page. The game sits in an iframe, so it works on WordPress, Shopify, Wix, Squarespace or any plain HTML site without touching the site's own code.</p>
+        <p>Events from the game (plays, scores, leads, button clicks) are sent to this page with <code>postMessage</code>, so the site's own analytics can count them. Live events from the game on the right:</p>
+        <div id="log">Waiting for events… press Play in the game.</div>
+        <h2>Embed code</h2>
+<pre>&lt;div style="width:100%;max-width:380px;aspect-ratio:420/740"&gt;
+  &lt;iframe src="https://YOUR-HOST/rally-rush/index.html"
+          title="Rally Rush game" allow="autoplay"
+          style="width:100%;height:100%;border:0"&gt;&lt;/iframe&gt;
+&lt;/div&gt;</pre>
+      </div>
+      <div class="game-embed">
+        <iframe src="index.html" title="Rally Rush game" allow="autoplay"></iframe>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Listen for game events. On a real site, forward these to GA4 / GTM.
+    var log = document.getElementById('log'), first = true;
+    window.addEventListener('message', function (e) {
+      if (!e.data || e.data.source !== 'rally-rush') return;
+      if (first) { log.textContent = ''; first = false; }
+      var line = document.createElement('div');
+      line.textContent = new Date().toLocaleTimeString() + '  ' + e.data.name +
+        (e.data.data ? '  ' + JSON.stringify(e.data.data) : '');
+      log.prepend(line);
+      // Example: window.dataLayer && dataLayer.push({ event: 'rally_rush_' + e.data.name });
+    });
+  </script>
+</body>
+</html>
